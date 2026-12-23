@@ -785,7 +785,19 @@ export class ReactDatePicker extends Component {
         );
     };
 
-    renderPopperContainer = ({ children }) => <div ref={this.popperRef}>{children}</div>;
+    // The calendar is drawn in a portal, outside the element the picker is in. A click in it would move the focus there, and
+    // a parent that closes on focus-out (such as Mendix' Popup menu 4.4.0) would then close before the click is handled.
+    keepFocus = event => {
+        if (!event.target.closest("input, select")) {
+            event.preventDefault();
+        }
+    };
+
+    renderPopperContainer = ({ children }) => (
+        <div ref={this.popperRef} onMouseDown={this.keepFocus}>
+            {children}
+        </div>
+    );
 
     renderCalendarContainer = ({ className, children }) => (
         <div className={className}>
