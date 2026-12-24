@@ -638,6 +638,8 @@ export class ReactDatePicker extends Component {
                     break;
 
                 case "months":
+                    // Go to day 1 first, otherwise e.g. March 31 - 1 month overflows back into March
+                    newDate.setDate(1);
                     newDate.setMonth(newDate.getMonth() + offset);
                     if (isEndDate) {
                         // For end date, set to last day of month
